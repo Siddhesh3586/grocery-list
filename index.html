@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KiranaDost — Smart Grocery List | List banao, bazaar aasan</title>
+<meta name="description" content="KiranaDost is a smart grocery list with budget meter, category-wise kharcha, ready templates, quick-add staples and WhatsApp sharing. List banao, bazaar aasan — sab browser mein, koi login nahi.">
+<meta name="theme-color" content="#14532d">
+<meta property="og:title" content="KiranaDost — Smart Grocery List">
+<meta property="og:description" content="List banao, bazaar aasan. Budget meter, templates, category kharcha aur WhatsApp share — free, private, mobile-first.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2314532d'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="KiranaDost home">
+    <span class="brand-mark" aria-hidden="true">🛒</span>
+    <span class="brand-text">Kirana<em>Dost</em></span>
+  </a>
+  <div class="top-actions">
+    <button class="pill-btn" id="printBtn" type="button">🖨️ Print</button>
+    <button class="pill-btn primary" id="shareBtn" type="button">WhatsApp bhejo</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">🧺 Smart grocery list · Budget ke saath</p>
+    <h1>List banao,<br><span class="hl">bazaar aasan.</span></h1>
+    <p class="sub">Ghar ka saaman, mahine ka ration ya party ki taiyaari — item add karo, budget dekho, tick karte jao. Kuch bhoolna nahi, zyada kharcha bhi nahi.</p>
+    <div class="hero-stats" role="group" aria-label="List summary">
+      <div class="stat"><b id="statItems">0</b><span>items list mein</span></div>
+      <div class="stat"><b id="statDone">0%</b><span>shopping ho gayi</span></div>
+      <div class="stat"><b id="statTotal">₹0</b><span>andaaz kharcha</span></div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-note" id="progressNote" aria-live="polite">List bharo, phir bazaar niklo 🛍️</p>
+  </section>
+
+  <section class="card budget-card reveal" aria-labelledby="budgetTitle">
+    <div class="card-head">
+      <h2 id="budgetTitle">💰 Budget meter</h2>
+      <label class="budget-input">Budget ₹
+        <input id="budgetInput" type="number" min="0" step="100" inputmode="numeric" value="3000" aria-label="Monthly grocery budget in rupees">
+      </label>
+    </div>
+    <div class="budget-track" aria-hidden="true"><div class="budget-fill" id="budgetFill"></div></div>
+    <div class="budget-row">
+      <span id="budgetUsed">₹0 use hua</span>
+      <strong id="budgetLeft">₹3,000 bacha hai</strong>
+    </div>
+    <p class="hint">Daam andaaz hain — apne bazaar ke hisaab se har item ka price badal sakte ho.</p>
+  </section>
+
+  <section class="card reveal" aria-labelledby="addTitle">
+    <h2 id="addTitle">➕ Item add karo</h2>
+    <form id="addForm" autocomplete="off">
+      <div class="field grow">
+        <label for="itemName">Item ka naam</label>
+        <input id="itemName" type="text" placeholder="Jaise: Atta, Doodh, Tamatar…" maxlength="48" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="itemQty">Kitna?</label>
+          <div class="stepper">
+            <button type="button" id="qtyMinus" aria-label="Quantity kam karo">−</button>
+            <input id="itemQty" type="number" min="0.25" step="0.25" value="1" inputmode="decimal" aria-label="Quantity">
+            <button type="button" id="qtyPlus" aria-label="Quantity badhao">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="itemUnit">Unit</label>
+          <select id="itemUnit">
+            <option>kg</option><option>g</option><option>litre</option><option>ml</option>
+            <option selected>packet</option><option>dozen</option><option>piece</option><option>box</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemCat">Category</label>
+          <select id="itemCat">
+            <option value="Ration">🌾 Ration</option>
+            <option value="Sabzi-Phal">🥬 Sabzi-Phal</option>
+            <option value="Dairy">🥛 Dairy</option>
+            <option value="Snacks">🍪 Snacks</option>
+            <option value="Ghar">🧼 Ghar ka saaman</option>
+            <option value="Masale">🌶️ Masale</option>
+            <option value="Doosra">📦 Doosra</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemPrice">Andaaz daam ₹</label>
+          <input id="itemPrice" type="number" min="0" step="1" value="50" inputmode="numeric">
+        </div>
+      </div>
+      <button class="big-btn" type="submit">List mein daalo →</button>
+    </form>
+    <p class="quick-label">⚡ Ek tap mein add karo:</p>
+    <div class="chips" id="quickChips" role="group" aria-label="Quick add common items"></div>
+  </section>
+
+  <section class="card reveal" aria-labelledby="tplTitle">
+    <h2 id="tplTitle">📋 Ready templates</h2>
+    <p class="hint">Ek tap — poori list tayyaar. Jo item pehle se hai, woh dobara nahi judega.</p>
+    <div class="templates" id="templates"></div>
+  </section>
+
+  <section class="card reveal" aria-labelledby="listTitle">
+    <div class="card-head">
+      <h2 id="listTitle">🧾 Meri list</h2>
+      <div class="list-tools">
+        <button class="mini-btn" id="copyBtn" type="button">📋 Copy</button>
+        <button class="mini-btn" id="clearDoneBtn" type="button">Ho gaya saaf karo</button>
+        <button class="mini-btn danger" id="clearAllBtn" type="button">Sab saaf</button>
+      </div>
+    </div>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="🔎 List mein dhoondo…" aria-label="Search items in list">
+    </div>
+    <div class="chips" id="filterChips" role="group" aria-label="Filter list">
+      <button class="chip active" type="button" data-filter="all" aria-pressed="true">Sab</button>
+      <button class="chip" type="button" data-filter="pending" aria-pressed="false">⏳ Baki hai</button>
+      <button class="chip" type="button" data-filter="done" aria-pressed="false">✅ Ho gaya</button>
+      <button class="chip" type="button" data-filter="star" aria-pressed="false">⭐ Zaroori</button>
+    </div>
+    <div id="listArea"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-icon" aria-hidden="true">🧺</div>
+      <h3>Tokri khaali hai</h3>
+      <p>Upar se item add karo, ya ek ready template chuno — bazaar ki list ek minute mein tayyaar.</p>
+    </div>
+  </section>
+
+  <section class="card reveal" aria-labelledby="catTitle">
+    <h2 id="catTitle">📊 Category-wise kharcha</h2>
+    <div id="catBars"></div>
+    <p class="hint" id="catHint">Jaise-jaise items judenge, yahan dikhega paisa kahan ja raha hai.</p>
+  </section>
+
+  <footer class="foot reveal">
+    <p>🛒 <strong>KiranaDost</strong> — tumhari list sirf tumhare browser mein save hoti hai. Koi login nahi, koi data bahar nahi.</p>
+    <p class="foot-note">Sample list aur andaaz daam sirf shuruaat ke liye hain — apne hisaab se badlo.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
