@@ -1,4 +1,4 @@
-# KiranaDost — Smart Grocery List 🛒
+# SmartGroceries — Smart Grocery List 🛒
 
 **List banao, bazaar aasan.**
 

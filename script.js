@@ -1,5 +1,5 @@
 "use strict";
-/* KiranaDost — smart grocery list. Sab kuch browser mein (localStorage). */
+/* SmartGroceries — smart grocery list. Sab kuch browser mein (localStorage). */
 var LS_KEY = "kiranadost-v1";
 var CATS = {
   "Ration":     { icon: "🌾", color: "#d97706" },
@@ -288,7 +288,7 @@ document.getElementById("budgetInput").addEventListener("input", function(e){
 /* share / copy / print / clear */
 function listText(){
   var t = totals();
-  var lines = ["🛒 *KiranaDost — Meri grocery list*", ""];
+  var lines = ["🛒 *SmartGroceries — Meri grocery list*", ""];
   Object.keys(CATS).forEach(function(cat){
     var group = state.items.filter(function(it){ return it.cat===cat; });
     if(!group.length) return;
